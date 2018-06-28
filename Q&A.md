@@ -26,7 +26,7 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 
 ## 回答
 最新記事一覧取得のAPIですが、記事情報（article_id と sort_key）を付与することで、付与した記事以前の記事一覧情報を取得することができます。
-この仕組みを使うことで、いわゆる２ページ目以降の記事一覧情報を取得することできます。
+この仕組みを使うことで、いわゆる２ページ目以降の記事一覧情報を取得することができます。
 
 下記に例を挙げさせていただきますのでご確認ください。
 
@@ -36,7 +36,7 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 ② ページ末尾の記事情報を取得
 　① での戻り値に含まれる LastEvaluatedKey 内の article_id と sort_key を取得（これがページ末尾の記事情報になります）
 
-③ 末尾の記事以前のページを取得（これが２ページ目になります）
+③ 末尾の記事以前の記事情報一覧を取得（これが２ページ目になります）
 　https://alis.to/api/articles/recent?limit=100&article_id=<②で取得した article_id>&sort_key=<②で取得した sort_key>
 
-不明点などありましたらご連絡ください :sunny:(編集済)
+不明点などありましたらご連絡ください
