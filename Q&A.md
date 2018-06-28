@@ -30,6 +30,7 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 
 下記に例を挙げさせていただきますのでご確認ください。
 
+
 ① １ページ目を取得
 
 　https://alis.to/api/articles/recent?limit=100
@@ -41,5 +42,6 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 ③ 末尾の記事以前の記事情報一覧を取得（これが２ページ目になります）
 
 　https://alis.to/api/articles/recent?limit=100&article_id=<②で取得した article_id>&sort_key=<②で取得した sort_key>
+
 
 不明点などありましたらご連絡ください
