@@ -25,23 +25,21 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 一回のコールでの最新記事取得上限が１００件のようですが、それ以前の記事の取得は、どのようにすれはいいですか？API詳細情報にページング処理についてのコメントがありましたが、理解が及びませんでした。ご回答いただけると幸いです。
 
 ## 回答
-最新記事一覧取得のAPIですが、記事情報（article_id と sort_key）を付与することで、付与した記事以前の記事一覧情報を取得することができます。
-この仕組みを使うことで、いわゆる２ページ目以降の記事一覧情報を取得することができます。
+人気記事一覧、最新記事一覧の取得のページング処理ですが、page パラメータを利用することえ対応可能です。
 
-下記に例を挙げさせていただきますのでご確認ください。
+（対象 API）
+/api/articles/popular
+/api/articles/recent
 
+（利用できるクエリパラメータ）
+topic：トピックを指定（crypto、gourmet、gosyuin）
+limit：一度に取得する記事数（1〜100）
+page：ページ数
 
-① １ページ目を取得
+（ページング例）
+下記のように page パラメータをインクリメントすることでページング処理が可能です。
+/api/articles/popular?topic=crypto&limit=10&page=1
+/api/articles/popular?topic=crypto&limit=10&page=2
 
-　https://alis.to/api/articles/recent?limit=100
+※ 2018/08/16 人気記事一覧、新着記事一覧の取得APIについて仕様を変更したため、当ページング処理の説明も修正しております。
 
-② ページ末尾の記事情報を取得
-
-　① での戻り値に含まれる LastEvaluatedKey 内の article_id と sort_key を取得（これがページ末尾の記事情報になります）
-
-③ 末尾の記事以前の記事情報一覧を取得（これが２ページ目になります）
-
-　https://alis.to/api/articles/recent?limit=100&article_id=<②で取得した article_id>&sort_key=<②で取得した sort_key>
-
-
-不明点などありましたらご連絡ください
