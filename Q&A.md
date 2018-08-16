@@ -27,16 +27,16 @@ https://alis.to/api/articles/KWypb4v6JevL/alistoken
 ## 回答
 人気記事一覧、最新記事一覧の取得のページング処理ですが、page パラメータを利用することえ対応可能です。
 
-（対象 API）
+### 対象 API
 * /api/articles/popular
 * /api/articles/recent
 
-（利用できるクエリパラメータ）
+### 利用できるクエリパラメータ
 * topic：トピックを指定（crypto、gourmet、gosyuin）
 * limit：一度に取得する記事数（1〜100）
 * page：ページ数
 
-（ページング例）
+### ページング例
 下記のように page パラメータをインクリメントすることでページング処理が可能です。
 * /api/articles/popular?topic=crypto&limit=10&page=1
 * /api/articles/popular?topic=crypto&limit=10&page=2
